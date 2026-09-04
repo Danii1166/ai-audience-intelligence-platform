@@ -1,0 +1,87 @@
+<div class="shell">
+  <header class="top">
+    <div class="brand-block">
+      <p class="brand">AudienceIntel</p>
+      <h1>AI Audience Intelligence</h1>
+      <p class="lede">
+        Score B2B leads on Fit, Intent, and Engagement. Build an ICP persona and ask questions about the segment.
+      </p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn ghost" (click)="rescore()" [disabled]="!selected || scoring">
+        {{ scoring ? 'Scoring…' : 'Rescore leads' }}
+      </button>
+      <button type="button" class="btn" (click)="openChat()" [disabled]="!selected">Open chat</button>
+    </div>
+  </header>
+
+  @if (error) {
+    <div class="alert">{{ error }}</div>
+  }
+
+  @if (loading) {
+    <p class="status">Loading audiences…</p>
+  } @else {
+    <section class="audiences">
+      <p class="section-label">Audiences</p>
+      <div class="audience-row">
+        @for (audience of audiences; track audience.id) {
+          <button
+            type="button"
+            class="audience-chip"
+            [class.active]="selected?.id === audience.id"
+            (click)="selectAudience(audience)"
+          >
+            <span class="chip-name">{{ audience.name }}</span>
+            <span class="chip-meta">{{ audience.segment }} · {{ audience.leadCount }} leads</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    @if (selected) {
+      <section class="metrics">
+        <div>
+          <span class="k">Leads</span>
+          <span class="v">{{ leads.length }}</span>
+        </div>
+        <div>
+          <span class="k">Hot tier</span>
+          <span class="v">{{ hotCount }}</span>
+        </div>
+        <div>
+          <span class="k">Avg composite</span>
+          <span class="v">{{ avgComposite | number:'1.1-1' }}</span>
+        </div>
+        <div>
+          <span class="k">Segment</span>
+          <span class="v text">{{ selected.segment }}</span>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Lead scores</h2>
+          <p>Weighted Fit / Intent / Engagement with configurable thresholds.</p>
+        </div>
+        <app-lead-table [leads]="leads" />
+      </section>
+
+      <section class="block">
+        <app-persona-card
+          [persona]="persona"
+          [loading]="personaLoading"
+          (generate)="generatePersona()"
+        />
+      </section>
+    }
+  }
+</div>
+
+<app-chat-panel
+  [open]="chatOpen"
+  [turns]="turns"
+  [busy]="chatBusy"
+  (closePanel)="closeChat()"
+  (ask)="ask($event)"
+/>

@@ -1,0 +1,47 @@
+<section class="persona">
+  <header>
+    <div>
+      <p class="eyebrow">ICP persona</p>
+      <h2>{{ persona?.name || 'Generate segment persona' }}</h2>
+    </div>
+    <button type="button" class="btn" (click)="generate.emit()" [disabled]="loading">
+      {{ loading ? 'Generating…' : persona ? 'Regenerate' : 'Generate persona' }}
+    </button>
+  </header>
+
+  @if (persona) {
+    <p class="headline">{{ persona.headline }}</p>
+    <p class="summary">{{ persona.summary }}</p>
+
+    <div class="grid">
+      <div>
+        <h3>Traits</h3>
+        <ul>
+          @for (trait of persona.traits; track trait) {
+            <li>{{ trait }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>Pain points</h3>
+        <ul>
+          @for (pain of persona.painPoints; track pain) {
+            <li>{{ pain }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>Messaging</h3>
+        <ul>
+          @for (angle of persona.messagingAngles; track angle) {
+            <li>{{ angle }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  } @else {
+    <p class="empty">
+      Generate an ICP from the current audience: titles, industries, seniority, and segment tags.
+    </p>
+  }
+</section>

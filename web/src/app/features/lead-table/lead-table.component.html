@@ -1,0 +1,46 @@
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Lead</th>
+        <th>Company</th>
+        <th>Industry</th>
+        <th>Fit</th>
+        <th>Intent</th>
+        <th>Engage</th>
+        <th>Composite</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (lead of leads; track lead.id) {
+        <tr>
+          <td>
+            <div class="name">{{ lead.fullName }}</div>
+            <div class="meta">{{ lead.title }}</div>
+          </td>
+          <td>
+            <div class="name">{{ lead.company }}</div>
+            <div class="meta">{{ lead.companySize | number }} · {{ lead.region }}</div>
+          </td>
+          <td>{{ lead.industry }}</td>
+          <td class="metric">{{ lead.score?.fit ?? lead.fitSignal | number:'1.0-1' }}</td>
+          <td class="metric">{{ lead.score?.intent ?? lead.intentSignal | number:'1.0-1' }}</td>
+          <td class="metric">{{ lead.score?.engagement ?? lead.engagementSignal | number:'1.0-1' }}</td>
+          <td class="metric composite">
+            @if (lead.score; as score) {
+              {{ score.composite | number:'1.1-1' }}
+            } @else {
+              —
+            }
+          </td>
+          <td>
+            <span class="tier" [ngClass]="(lead.score?.tier ?? 'warm').toLowerCase()">
+              {{ lead.score?.tier ?? '—' }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,41 @@
+<aside class="drawer" [class.open]="open" aria-label="Audience chat">
+  <header>
+    <div>
+      <p class="eyebrow">Audience chat</p>
+      <h2>Ask the segment</h2>
+    </div>
+    <button type="button" class="icon-btn" (click)="closePanel.emit()" aria-label="Close chat">✕</button>
+  </header>
+
+  <div class="thread">
+    @if (turns.length === 0) {
+      <p class="hint">
+        Ask about top scores, industries, persona traits, or messaging angles.
+      </p>
+    }
+    @for (turn of turns; track turn.id) {
+      <div class="bubble" [ngClass]="turn.role.toLowerCase()" [class.refused]="turn.refused">
+        <span class="role">{{ turn.role }}</span>
+        <p>{{ turn.content }}</p>
+      </div>
+    }
+  </div>
+
+  <form class="composer" (ngSubmit)="submit()">
+    <input
+      type="text"
+      [(ngModel)]="draft"
+      name="question"
+      placeholder="e.g. Who are the top scored leads?"
+      [disabled]="busy"
+      autocomplete="off"
+    />
+    <button type="submit" class="btn" [disabled]="busy || !draft.trim()">
+      {{ busy ? '…' : 'Ask' }}
+    </button>
+  </form>
+</aside>
+
+@if (open) {
+  <div class="backdrop" (click)="closePanel.emit()"></div>
+}
